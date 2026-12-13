@@ -1,1 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Kamalnath Reddy — Software Developer portfolio.">
+<title>Kamalnath Reddy | Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b18;--panel:#10162a;--panel2:#141c35;--text:#f5f7ff;--muted:#a4aec7;--purple:#9278ff;--blue:#55a9ff;--cyan:#65e5ed;--line:rgba(173,190,255,.14);--glow:rgba(130,105,255,.24)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 12% 12%,rgba(91,75,201,.16),transparent 35%),radial-gradient(ellipse at 90% 35%,rgba(31,122,196,.13),transparent 32%),linear-gradient(180deg,#080b18,#0a1020 55%,#080b18)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(140,160,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.12) 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.nav{position:fixed;z-index:50;top:0;left:0;width:100%;background:rgba(8,11,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 24px "Space Grotesk";letter-spacing:-1px}.brand b{color:var(--purple)}
+.nav-links{display:flex;gap:30px;align-items:center}.nav-links a{font-size:13px;color:var(--muted);transition:.25s}.nav-links a:hover{color:white}
+.nav-cta{padding:9px 15px;border:1px solid rgba(146,120,255,.5);border-radius:9px;color:#ddd6ff!important}
+.menu{display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 85px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:45px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(101,229,237,.25);background:rgba(101,229,237,.06);padding:7px 13px;border-radius:30px;color:var(--cyan);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.pulse{width:7px;height:7px;background:#65e5a5;border-radius:50%;box-shadow:0 0 12px #65e5a5}
+h1,h2,h3,.brand{font-family:"Space Grotesk",sans-serif}
+h1{font-size:clamp(45px,6.2vw,78px);line-height:1.04;letter-spacing:-3.5px;margin:25px 0}
+.gradient{background:linear-gradient(105deg,#b4a5ff 5%,#7e9bff 48%,#65e5ed 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:610px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:700;transition:.25s;border:1px solid transparent}
+.btn-primary{background:linear-gradient(110deg,#8068f3,#398edb);box-shadow:0 10px 35px rgba(100,91,230,.22)}
+.btn-outline{border-color:var(--line);background:rgba(255,255,255,.025)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px var(--glow)}
+.hero-note{font-size:12px;color:#7f8aa8;margin-top:22px}
+.visual{min-height:470px;display:grid;place-items:center;position:relative;perspective:1000px}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(146,120,255,.25);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 45px rgba(120,100,255,.08),inset 0 0 40px rgba(120,100,255,.07);animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(85,169,255,.24);border-radius:50%;inset:28px}
+.orbit:after{inset:65px;border-color:rgba(101,229,237,.2)}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(338deg)}}
+.profile-frame{position:relative;width:285px;height:350px;border-radius:150px 150px 35px 35px;padding:7px;background:linear-gradient(145deg,#a995ff,#4a9ce8,#65e5ed);box-shadow:0 25px 90px rgba(93,92,224,.3);transform:rotateY(-9deg) rotateX(3deg);transition:transform .5s}
+.profile-frame:hover{transform:rotateY(0) rotateX(0) translateY(-8px)}
+.profile-inner{height:100%;width:100%;overflow:hidden;border-radius:inherit;background:linear-gradient(145deg,#20294a,#10182d);display:grid;place-items:center;position:relative}
+.profile-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#39477a,#11182c 70%);color:#d9d5ff}
+.profile-fallback strong{font:700 78px "Space Grotesk";display:block}
+.profile-fallback span{font-size:11px;letter-spacing:2px;color:#b9c6e8}
+.float-chip{position:absolute;padding:10px 14px;background:rgba(17,25,48,.88);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(12px);font-size:12px;color:#dbe3ff;box-shadow:0 12px 30px #0005}
+.chip-one{top:70px;left:0}.chip-two{right:-5px;bottom:80px}
+.section{padding:105px 0}
+.section-head{margin-bottom:40px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.section-title{font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;margin:8px 0}
+.section-desc{color:var(--muted);max-width:650px}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:start}
+.about-copy{color:var(--muted);font-size:15px}.about-copy p+p{margin-top:17px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.info{padding:20px;background:linear-gradient(145deg,rgba(25,34,62,.9),rgba(14,20,39,.9));border:1px solid var(--line);border-radius:15px}
+.info strong{display:block;color:#fff;font:600 23px "Space Grotesk"}.info span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,rgba(22,31,57,.92),rgba(13,19,37,.92));border:1px solid var(--line);border-radius:17px;padding:24px;position:relative;overflow:hidden;transition:.3s;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(139,117,255,.12),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{transform:translateY(-7px) rotateX(2deg);border-color:rgba(146,120,255,.48);box-shadow:0 20px 45px rgba(0,0,0,.22)}.card:hover:before{opacity:1}
+.card h3{font-size:18px;margin:12px 0 10px}.card p{font-size:13px;color:var(--muted)}
+.card-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(146,120,255,.22),rgba(85,169,255,.12));border:1px solid rgba(146,120,255,.2);font-size:20px}
+.skill-tags,.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.skill-tags span,.project-tags span{font-size:11px;color:#c9d3f5;padding:6px 9px;border-radius:7px;background:rgba(126,146,220,.1);border:1px solid rgba(126,146,220,.13)}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.project-card{min-height:235px}
+.project-top{display:flex;justify-content:space-between;align-items:center;color:var(--cyan);font-size:11px;letter-spacing:1.3px}
+.project-link{color:#b9aaff;font-size:18px}
+.project-card h3{font-size:21px;margin:20px 0 10px}
+.edu{max-width:760px;border-left:2px solid var(--purple);padding:5px 0 5px 25px;position:relative}
+.edu:before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.edu-date{font-size:11px;color:var(--cyan);letter-spacing:1.5px}.edu h3{font-size:22px;margin:9px 0 4px}.edu p{color:var(--muted);font-size:14px}
+.contact-panel{text-align:center;padding:65px 25px;border-radius:22px;border:1px solid rgba(146,120,255,.25);background:radial-gradient(ellipse at 50% 0,rgba(126,104,243,.18),transparent 65%),linear-gradient(145deg,#151d37,#0d1428)}
+.contact-panel p{max-width:600px;margin:12px auto 25px;color:var(--muted)}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#7f8aa8;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero-grid,.about-grid{grid-template-columns:1fr}.visual{min-height:430px}.cards{grid-template-columns:repeat(2,1fr)}.hero-grid{gap:15px}}
+@media(max-width:650px){.menu{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;padding:22px 5%;background:#0d1428;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}.nav-cta{display:inline-block}.cards,.project-grid{grid-template-columns:1fr}.section{padding:78px 0}.visual{min-height:390px}.orbit{width:310px;height:310px}.profile-frame{width:235px;height:295px}.chip-one{left:-3px;top:45px}.chip-two{right:-3px;bottom:48px}h1{letter-spacing:-2.4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+ <div class="container nav-inner">
+  <a class="brand" href="#home">K<span>.</span></a>
+  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="reveal">
+   <div class="eyebrow"><i class="pulse"></i> Open to learning & opportunities</div>
+   <h1>Building ideas<br>into <span class="gradient">digital reality.</span></h1>
+   <p class="hero-copy">I'm <strong>Kamalnath Reddy</strong>, a Computer Science graduate focused on software development, problem solving and building useful digital experiences.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#projects">Explore My Work <span>↗</span></a>
+    <a class="btn btn-outline" href="#contact">Get In Touch</a>
+   </div>
+   <p class="hero-note">PYTHON · JAVA · WEB DEVELOPMENT · DSA</p>
+  </div>
+  <div class="visual reveal">
+   <div class="orbit"></div>
+   <div class="float-chip chip-one">✦ Software Developer</div>
+   <div class="profile-frame">
+    <div class="profile-inner">
+     <div class="profile-fallback" id="profileFallback"><div><strong>KR</strong><span>ADD YOUR PHOTO</span></div></div>
+     <img src="profile.jpg" alt="Kamalnath Reddy professional profile photo" onload="document.getElementById('profileFallback').style.display='none'" onerror="this.style.display='none'">
+    </div>
+   </div>
+   <div class="float-chip chip-two">⌘ Always learning</div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="section" id="about"><div class="container reveal">
+ <div class="section-head"><div class="kicker">01 / Introduction</div><h2 class="section-title">A little <span class="gradient">about me</span></h2><p class="section-desc">Curiosity, consistency and a passion for turning problems into practical solutions.</p></div>
+ <div class="about-grid">
+  <div class="about-copy">
+   <p>I'm Kamalnath Reddy, a B.Tech graduate in Computer Science and Engineering with a specialization in Artificial Intelligence and Machine Learning from TKR College of Engineering and Technology.</p>
+   <p>I enjoy writing code, strengthening my fundamentals and understanding how reliable software is designed. My learning journey includes programming, data structures and algorithms, databases, web technologies and computer science fundamentals.</p>
+   <p>My long-term goal is to grow as a Software Development Engineer and contribute to products that make a meaningful difference.</p>
+  </div>
+  <div class="info-grid">
+   <div class="info"><strong>2025</strong><span>Graduation year</span></div>
+   <div class="info"><strong>CSE</strong><span>AI & ML specialization</span></div>
+   <div class="info"><strong>03+</strong><span>Academic projects</span></div>
+   <div class="info"><strong>Build</strong><span>Learn · Create · Improve</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="skills"><div class="container reveal">
+ <div class="section-head"><div class="kicker">02 / Toolbox</div><h2 class="section-title">Technical <span class="gradient">skills</span></h2><p class="section-desc">Technologies and foundations I have studied and continue to develop.</p></div>
+ <div class="cards">
+  <article class="card"><div class="card-icon">⌘</div><h3>Programming</h3><p>Languages for problem solving and application development.</p><div class="skill-tags"><span>Python</span><span>Java</span><span>C</span></div></article>
+  <article class="card"><div class="card-icon">◈</div><h3>Web Development</h3><p>Building responsive and interactive web experiences.</p><div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>ReactJS</span></div></article>
+  <article class="card"><div class="card-icon">▤</div><h3>Database</h3><p>Working with relational data and database concepts.</p><div class="skill-tags"><span>SQL</span><span>DBMS</span></div></article>
+  <article class="card"><div class="card-icon">⌬</div><h3>Computer Science</h3><p>Core concepts for writing efficient and reliable software.</p><div class="skill-tags"><span>DSA</span><span>OOP</span><span>OS</span><span>Computer Networks</span></div></article>
+  <article class="card"><div class="card-icon">⌘</div><h3>Tools & Platforms</h3><p>Tools used for development, version control and platform learning.</p><div class="skill-tags"><span>Git</span><span>GitHub</span><span>ServiceNow</span></div></article>
+  <article class="card"><div class="card-icon">✧</div><h3>Areas of Interest</h3><p>Areas I am actively exploring and building knowledge in.</p><div class="skill-tags"><span>Software Engineering</span><span>AI & ML</span><span>Problem Solving</span></div></article>
+ </div>
+</div></section>
+
+<section class="section" id="projects"><div class="container reveal">
+ <div class="section-head"><div class="kicker">03 / Selected work</div><h2 class="section-title">Featured <span class="gradient">projects</span></h2><p class="section-desc">Academic projects that helped me apply concepts to practical problem statements.</p></div>
+ <div class="project-grid">
+  <article class="card project-card"><div class="project-top"><span>01 — MACHINE LEARNING</span><span class="project-link">↗</span></div><h3>Image Forgery Detection</h3><p>Explored image manipulation detection using Convolutional Neural Networks and Error Level Analysis to identify potentially forged images. Dataset: CASIA.</p><div class="project-tags"><span>Python</span><span>CNN</span><span>ELA</span><span>CASIA</span></div></article>
+  <article class="card project-card"><div class="project-top"><span>02 — WEB APPLICATION</span><span class="project-link">↗</span></div><h3>Mentoring System</h3><p>An academic mentoring platform concept designed to support communication and coordination between students and mentors.</p><div class="project-tags"><span>Web Development</span><span>Database</span></div></article>
+ </div>
+</div></section>
+
+<section class="section" id="education"><div class="container reveal">
+ <div class="section-head"><div class="kicker">04 / Background</div><h2 class="section-title">Education & <span class="gradient">journey</span></h2></div>
+ <div class="edu"><div class="edu-date">2021 — 2025</div><h3>Bachelor of Technology · CSE (AI & ML)</h3><p>TKR College of Engineering and Technology</p><p>Hyderabad, Telangana</p></div>
+</div></section>
+
+<section class="section" id="contact"><div class="container reveal">
+ <div class="contact-panel"><div class="kicker">05 / Contact</div><h2 class="section-title">Let's build something <span class="gradient">great.</span></h2><p>Interested in connecting, discussing technology or exploring opportunities? Reach out through GitHub or LinkedIn.</p>
+  <div class="contact-links">
+   <a class="btn btn-primary" href="https://github.com/Kamal6303" target="_blank" rel="noopener">GitHub ↗</a>
+   <a class="btn btn-outline" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <!-- Replace the email address below with your preferred public contact email. -->
+   <a class="btn btn-outline" href="mailto:YOUR_EMAIL@example.com">Email ↗</a>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Kamalnath Reddy</span><span>Designed with intention · Built with code</span></div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const menu=document.getElementById("menu"),links=document.getElementById("navLinks");
+menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰"});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{links.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
 
